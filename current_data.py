@@ -77,7 +77,9 @@ def check_yahoo():
     for ticker in tqdm(ticker_list, desc="Download progress:", unit="tickers"):
         try:
             link = f"http://finance.yahoo.com/quote/{ticker.upper()}/key-statistics"
-            resp = requests.get(link)
+            resp = requests.get(link, timeout=10)
+            # Error pages contain no statistics, so do not save them
+            resp.raise_for_status()
 
             # Write results to forward/
             save = f"forward/{ticker}.html"
