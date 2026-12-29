@@ -66,7 +66,7 @@ def test_stock_prices_dataset():
     assert index_df.isnull().sum().sum() == 0
 
 
-def def_keystats_dimensions():
+def test_keystats_dimensions():
     """
     This tests that the keystats csv has been built correctly
     """
