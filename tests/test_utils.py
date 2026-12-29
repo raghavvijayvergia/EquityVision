@@ -66,3 +66,16 @@ def test_duplicate_error_check(capsys):
     duplicate_row = dict(clean_row, Revenue=1.5)
     utils.duplicate_error_check(pd.DataFrame([duplicate_row]))
     assert "{1.5}" in capsys.readouterr().out
+
+
+def test_duplicate_error_check_keeps_dataframe():
+    """
+    duplicate_error_check() should only inspect the dataframe, not change it
+    """
+    columns = ["Unix", "Price", "stock_p_change", "SP500", "SP500_p_change", "Float",
+               "200-Day Moving Average", "Short Ratio", "Operating Margin", "Market Cap"]
+    df = pd.DataFrame([range(len(columns))], columns=columns)
+    original = df.copy()
+
+    utils.duplicate_error_check(df)
+    pd.testing.assert_frame_equal(df, original)

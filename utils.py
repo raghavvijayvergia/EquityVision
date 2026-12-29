@@ -35,7 +35,7 @@ def duplicate_error_check(df):
     :return: Prints out a list of the rows containing duplicates, as well as the duplicated values.
     """
     # Some columns often (correctly) have the same value as other columns. Remove these.
-    df.drop(
+    df = df.drop(
         [
             "Unix",
             "Price",
@@ -48,7 +48,6 @@ def duplicate_error_check(df):
             "Operating Margin",
         ],
         axis=1,
-        inplace=True,
     )
 
     for i in range(len(df)):
