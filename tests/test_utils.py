@@ -1,3 +1,4 @@
+import pandas as pd
 import pytest
 import utils
 
@@ -43,3 +44,25 @@ def test_data_string_to_float():
         utils.data_string_to_float("10k")
     with pytest.raises(ValueError):
         utils.data_string_to_float("2KB")
+
+
+def test_duplicate_error_check(capsys):
+    """
+    duplicate_error_check() should print rows with consecutive duplicate values, ignoring
+    duplicate zeroes and the columns which often (correctly) match their neighbours.
+    """
+    ignored_columns = ["Unix", "Price", "stock_p_change", "SP500", "SP500_p_change", "Float",
+                       "200-Day Moving Average", "Short Ratio", "Operating Margin"]
+    clean_row = dict.fromkeys(ignored_columns, 7)
+    clean_row.update({"Market Cap": 1.5, "Revenue": 2.5, "EBITDA": 3.5})
+
+    utils.duplicate_error_check(pd.DataFrame([clean_row]))
+    assert capsys.readouterr().out == ""
+
+    zeroes_row = dict(clean_row, Revenue=0, EBITDA=0)
+    utils.duplicate_error_check(pd.DataFrame([zeroes_row]))
+    assert capsys.readouterr().out == ""
+
+    duplicate_row = dict(clean_row, Revenue=1.5)
+    utils.duplicate_error_check(pd.DataFrame([duplicate_row]))
+    assert "{1.5}" in capsys.readouterr().out
